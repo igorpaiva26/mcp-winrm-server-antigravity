@@ -1,0 +1,17 @@
+# Dependências
+node_modules/
+
+# Cofre criptografado e chaves (NUNCA versionar)
+servers-config.enc.json
+crypto-config.json
+.vault-runtime.key
+.keys/
+
+# Scripts locais com lista/usuário de servidores internos
+setup-vault.mjs
+setup-vault.ps1
+
+# Logs de auditoria e temporários
+logs/
+*.log
+.env

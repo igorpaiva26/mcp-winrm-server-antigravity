@@ -29,7 +29,7 @@ flowchart LR
     AI <-->|Model Context Protocol| MCP
     Vault -.->|Credenciais descriptografadas apenas em RAM| WinRMClient
     Guard --> WinRMClient
-    WinRMClient <-->|WinRM 5985/5986 (Kerberos / HTTPS)| Remote
+    WinRMClient <-->|"WinRM 5985/5986 - Kerberos / HTTPS"| Remote
 ```
 
 ---
@@ -54,9 +54,25 @@ O próprio agente:
 
 Você **nunca precisa editar código ou JSON** para gerenciar seus servidores Windows. Tudo funciona conversando com o agente:
 
-### 1️⃣ Inicializar o Cofre (Primeira Vez)
-O cofre é criado protegido com criptografia AES-256-GCM localmente no seu computador. Você pode inicializar pelo chat ou usando o script interativo seguro (`setup-vault.example.ps1`, sem digitar senhas no chat):
+### 1️⃣ Inicializar o Cofre (Primeira Vez) — 2 Opções
 
+**Opção A — Via Script PowerShell Seguro (Recomendado: sem digitar senhas no chat):**
+
+Este repositório já inclui os modelos [`setup-vault.example.ps1`](./setup-vault.example.ps1) e [`setup-vault.example.mjs`](./setup-vault.example.mjs). Eles pedem a senha mestra e a senha de rede no próprio terminal PowerShell de forma oculta (`Read-Host -AsSecureString`), passam apenas em variáveis de ambiente temporárias de memória e limpam tudo ao final:
+
+1. Copie os arquivos de exemplo para os nomes locais (já ignorados no `.gitignore`):
+   ```powershell
+   Copy-Item .\setup-vault.example.ps1 .\setup-vault.ps1
+   Copy-Item .\setup-vault.example.mjs .\setup-vault.mjs
+   ```
+2. Edite o array `WINDOWS_SERVERS` dentro do `setup-vault.mjs` com o nome e FQDN/IP dos seus servidores.
+3. Execute no PowerShell:
+   ```powershell
+   .\setup-vault.ps1
+   ```
+   *(Ao rodar, ele pede a senha mestra do cofre, o usuário como `DOMINIO\usuario` e a senha mascarada com `***`, gravando tudo criptografado em `servers-config.enc.json`.)*
+
+**Opção B — Pelo próprio Chat:**
 > 💬 *"Inicialize meu cofre WinRM com a senha mestra [SuaSenhaSuperSegura123]"*
 
 ---

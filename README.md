@@ -136,8 +136,20 @@ No **Google Antigravity**, você pode adicionar uma regra global de operação s
 
 ## 📋 Pré-requisitos no Windows Remoto
 
-* **WinRM habilitado** nos servidores alvo (`winrm quickconfig` ou via GPO, porta `5985` HTTP ou `5986` HTTPS liberada no firewall/Security Group para a rede de origem).
-* Em ambientes **Active Directory**, prefira cadastrar o `host` usando o **FQDN** (`servidor.dominio.local`) para autenticação Kerberos nativa com criptografia de tráfego, sem precisar alterar `TrustedHosts`.
+> **Não precisa de AWS SSM Agent nem de agente de terceiros:** este MCP usa exclusivamente o **WinRM (PowerShell Remoting) nativo do próprio Windows**, funcionando da mesma forma em instâncias **AWS EC2**, outras nuvens ou servidores **on-premises / locais**.
+
+Para que o servidor Windows responda ao `winrm-vault`:
+1. **Serviço WinRM ativo no servidor alvo:**
+   ```powershell
+   winrm quickconfig -q
+   # ou via GPO em ambientes Active Directory
+   ```
+2. **Porta liberada na rede / Firewall / Security Group:**
+   - **TCP `5985`** (HTTP — em domínio Active Directory o tráfego PowerShell já vai criptografado via Kerberos) **ou** **TCP `5986`** (HTTPS com certificado, usando `useSsl: true`).
+3. **Permissão no servidor:** o usuário cadastrado no cofre precisa ter permissão de acesso remoto/administrativo no servidor Windows.
+4. **Ambientes com Active Directory vs. Workgroup/IP:**
+   - **Com AD:** prefira cadastrar o `host` usando o **FQDN** (`servidor.dominio.local`) para autenticação Kerberos nativa sem precisar configurar `TrustedHosts`.
+   - **Sem AD (ou conectando por IP):** configure `TrustedHosts` na máquina cliente ou utilize WinRM sobre HTTPS (`5986`).
 
 ---
 

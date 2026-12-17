@@ -125,6 +125,10 @@ No **Google Antigravity**, você pode adicionar as regras globais e a skill oper
 - **Regra global (`GEMINI.md`):** [`docs/GEMINI.winrm.example.md`](./docs/GEMINI.winrm.example.md)
 - **Skill operacional + Runbooks (`SKILL.md`):** [`docs/SKILL.winrm.example.md`](./docs/SKILL.winrm.example.md)
 
+Para ativar tudo automaticamente pelo chat no Antigravity, basta colar:
+
+> 💬 *"Com base nos arquivos `docs/GEMINI.winrm.example.md` e `docs/SKILL.winrm.example.md` deste repositório, configure a regra global e a skill `infra-winrm` (incluindo runbooks) na minha pasta global do Antigravity."*
+
 ---
 
 ## 🔒 Arquitetura de Segurança Transparente

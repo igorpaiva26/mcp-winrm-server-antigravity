@@ -7,6 +7,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprot
 import { z } from 'zod';
 import { vault } from './crypto-vault.js';
 import { winrmExecute, winrmReadFile, winrmWriteFile, winrmListDir } from './winrm-client.js';
+import { startUnlockPipe } from './unlock-pipe.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -366,6 +367,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 });
 
 async function main() {
+  startUnlockPipe('antigravity-winrm-vault', vault, auditLog);
   const transport = new StdioServerTransport();
   await server.connect(transport);
   console.error('MCP WinRM Vault Server rodando via stdio.');

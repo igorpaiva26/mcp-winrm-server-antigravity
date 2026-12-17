@@ -84,7 +84,7 @@ Este repositório já inclui os modelos [`setup-vault.example.ps1`](./setup-vaul
 | **Cadastrar um servidor Windows** | *"Adicione o servidor 'win-app-01' no host win-app-01.dominio.local, porta 5985, usuário DOMINIO\usuario, senha [Senha], descrição 'Servidor IIS Principal'. Minha senha mestra é [SuaSenhaSuperSegura123]"* |
 | **Cadastrar vários servidores em lote** | *"Cadastre estes servidores Windows no cofre winrm-vault compartilhando o usuário DOMINIO\usuario..."* (`winrm_vault_add_servers_batch`) |
 | **Ver servidores cadastrados** | *"Quais servidores estão cadastrados no meu cofre WinRM?"* *(o agente lista sem expor senhas)* |
-| **Desbloquear no início do dia** | *"Desbloqueie meu cofre WinRM com a senha [SuaSenhaSuperSegura123]"* |
+| **Desbloquear no início do dia (sem digitar senha no chat)** | Rode `.\unlock-cofres.ps1` no PowerShell — envia a senha mestra via **Named Pipe local** direto para a RAM do MCP (`winrm-vault` e `ssh-vault`), sem gravar nada em disco *(fallback no chat: "Desbloqueie meu cofre WinRM...")* |
 | **Executar comandos PowerShell** | *"Execute `Get-Service` e `Get-Volume` no servidor 'win-app-01'"* |
 | **Trancar ao encerrar** | *"Tranque o cofre WinRM."* |
 

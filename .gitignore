@@ -11,7 +11,8 @@ crypto-config.json
 setup-vault.mjs
 setup-vault.ps1
 
-# Logs de auditoria e temporários
+# Logs de auditoria, backups e temporários
 logs/
 *.log
+*.bak*
 .env

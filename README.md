@@ -137,6 +137,22 @@ Os **runbooks** são arquivos Markdown individuais (`1 arquivo por servidor`, ex
 
 ---
 
+## 🤝 Backup e Compartilhamento do Cofre com a Equipe
+
+Como todo o inventário e credenciais ficam criptografados em **apenas dois arquivos locais**, é muito fácil fazer backup ou compartilhar o mesmo cofre com outros membros da equipe de infraestrutura:
+
+1. **Arquivos necessários (sempre os dois juntos):**
+   - `servers-config.enc.json` *(servidores e credenciais criptografados em AES-256-GCM)*
+   - `crypto-config.json` *(salt e verificador PBKDF2 necessários para validar a senha mestra)*
+2. **Compartilhamento seguro:** envie ou sincronize esses dois arquivos (ex.: pasta compartilhada da equipe no OneDrive/SharePoint) e passe a **senha mestra** por um canal seguro separado. Sem a senha mestra, os arquivos são ilegíveis.
+3. **Na máquina do colega (após clonar e instalar o MCP):** basta colar no chat do Antigravity:
+
+> 💬 *"Restaure meu cofre `winrm-vault` copiando os arquivos `servers-config.enc.json` e `crypto-config.json` da pasta `[Caminho\Da\Pasta\Backup]` para a raiz do projeto MCP WinRM e confira o status."*
+
+*(Depois disso, o colega só precisa rodar `.\unlock-cofres.ps1` com a senha mestra compartilhada e todos os servidores já estarão disponíveis na máquina dele!)*
+
+---
+
 ## 🔒 Arquitetura de Segurança Transparente
 
 * **Privacidade Absoluta:** `servers-config.enc.json`, `crypto-config.json`, `logs/` e scripts locais com inventário ficam bloqueados no `.gitignore` — nenhuma senha, IP ou hostname interno é versionado no Git.

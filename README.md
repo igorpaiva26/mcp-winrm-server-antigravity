@@ -129,6 +129,12 @@ Para ativar tudo automaticamente pelo chat no Antigravity, basta colar:
 
 > 💬 *"Com base nos arquivos `docs/GEMINI.winrm.example.md` e `docs/SKILL.winrm.example.md` deste repositório, configure a regra global e a skill `infra-winrm` (incluindo runbooks) na minha pasta global do Antigravity."*
 
+### 📚 Como funcionam os Runbooks por Servidor
+Os **runbooks** são arquivos Markdown individuais (`1 arquivo por servidor`, ex.: `windows/<SERVIDOR>.md`) que funcionam como a **memória operacional permanente** da sua infraestrutura — evitando que o histórico de configurações, caminhos e incidentes se perca quando você abre uma conversa nova:
+- **O que guardam:** cabeçalho fixo (IP, SO, serviços, IIS, caminhos) e `## Histórico` em ordem cronológica reversa (mais recente no topo) com causa, procedimento executado, backups `.bak`/`.reg` e pendências — sempre mascarando senhas/tokens.
+- **Economia de tokens:** o agente **não** lê runbooks ao iniciar o chat; só consulta as primeiras ~60 linhas do servidor alvo quando você pergunta o histórico ou durante um troubleshooting que precise de contexto prévio.
+- **Registro automático:** ao concluir qualquer manutenção ou diagnóstico relevante no servidor, o agente registra o resumo no topo do runbook correspondente.
+
 ---
 
 ## 🔒 Arquitetura de Segurança Transparente

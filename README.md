@@ -112,14 +112,18 @@ Nomenclatura totalmente isolada do `ssh-vault` para convivência limpa no mesmo 
 
 ## 💡 Dica de Ouro: Combine com Regras e Skills no Antigravity!
 
-No **Google Antigravity**, você pode adicionar uma regra global de operação segura para o `winrm-vault` garantindo que o agente:
+No **Google Antigravity**, você pode adicionar as regras globais e a skill operacional já prontas para o `winrm-vault` garantindo que o agente:
 
 1. **Nunca execute comandos destrutivos:** proibição total de `Remove-Item`, `del`, `rmdir`, `Clear-Content`, `Format-Volume`, `Clear-Disk`, `Restart-Computer`, `Stop-Computer`, `reg delete`, `sc.exe delete`, `Remove-AD*`, `DROP`/`TRUNCATE`/`DELETE FROM`.
 2. **Sempre crie backup e plano de rollback antes de editar:**
    * **Arquivos:** gera `<arquivo>.bak.<yyyyMMdd_HHmmss>` e confirma sua existência antes de qualquer alteração.
    * **Registro:** exporta a chave com `reg export` para `.reg` antes de editar.
    * **Rollback pronto:** apresenta o comando exato de restauração na resposta e valida a configuração antes de reiniciar qualquer serviço.
-3. **Validação de serviços:** verifica `Get-Service` e `Get-WinEvent` antes e depois de qualquer `Restart-Service` ou `Restart-WebAppPool`.
+3. **Validação de serviços e Runbooks por servidor:** verifica `Get-Service` e `Get-WinEvent` antes/depois de qualquer reinício e mantém um histórico operacional por servidor (`windows/<SERVIDOR>.md`).
+
+### 📂 Modelos prontos para copiar na pasta [`docs/`](./docs)
+- **Regra global (`GEMINI.md`):** [`docs/GEMINI.winrm.example.md`](./docs/GEMINI.winrm.example.md)
+- **Skill operacional + Runbooks (`SKILL.md`):** [`docs/SKILL.winrm.example.md`](./docs/SKILL.winrm.example.md)
 
 ---
 
